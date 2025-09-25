@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Florería Universitaria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 🔹 Barra de navegación -->
+  <nav class="navbar">
+    <div class="logo">🌸 Florería Universitaria</div>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#promociones">Promociones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#carrito">🛒 Carrito</a></li>
+    </ul>
+  </nav>
+  <!-- 🔹 Inicio -->s
+  <section id="inicio" class="inicio">
+    <h1>Bienvenidos a Florería Universitaria</h1>
+    <p>"Somos un grupo de estudiantes que hemos decidido emprender con entusiasmo y
+     creatividad, ofreciendo productos elaborados con dedicación y cariño. Este proyecto
+      nace del deseo de compartir nuestras ideas, demostrar que los jóvenes también podemos generar
+       impacto positivo y brindar calidad a cada cliente. Nuestra florería estudiantil no solo busca vender flores, 
+       sino transmitir emociones, alegría y cariño en cada arreglo. Creemos que el emprendimiento es una forma 
+       de crecer, aprender y demostrar que los sueños se alcanzan con esfuerzo y unión. Gracias por confiar en 
+       nosotros y ser parte de este camino de estudiantes que luchan por hacer realidad sus metas."</p>
+    <p>Flores frescas, precios accesibles y entrega rápida en toda la ciudad.</p>
+    <a href="#productos" class="btn">🌸 Ver nuestros ramos</a>
+  </section>
+
+  <!-- 🔹 Productos -->
+  <section id="productos" class="productos">
+    <h2>🌷 Nuestros Ramos</h2>
+    <div class="grid-productos">
+      <div class="producto">
+        <img src="img/Rosas.jpg" alt="Ramos de Rosas">
+        <h3>Ramo de Rosas</h3>
+        <p>Precio: s/100</p>
+        <input type="number" min="1" value="1" id="cantidad-rosas">
+        <button onclick="agregarAlCarrito('Ramo de Rosas',150,'cantidad-rosas')">Agregar</button>
+      </div>
+      <div class="producto">
+        <img src="img/girasoles.jpg" alt="Ramos de Girasoles">
+        <h3>Ramo de Girasoles</h3>
+        <p>Precio: s/90</p>
+        <input type="number" min="1" value="1" id="cantidad-girasoles">
+        <button onclick="agregarAlCarrito('Ramo de Girasoles',120,'cantidad-girasoles')">Agregar</button>
+      </div>
+      <div class="producto">
+  <img src="img/Ramo de tulipanes.jpg" alt="Ramo de Tulipanes">
+  <h3>Ramo de Tulipanes</h3>
+  <p>Precio: S/150</p>
+  <input type="number" min="1" value="1" id="cantidad-tulipanes">
+  <button onclick="agregarAlCarrito('Ramo de Tulipanes',150,'cantidad-tulipanes')">Agregar</button>
+</div>
+    </div>
+  </section>
+
+  <!-- 🔹 Promociones -->
+<section id="promociones" class="promociones">
+  <h2>🌟 Promociones Especiales 🌟</h2>
+
+  <div class="promo-container">
+
+    <!-- Promo 1 -->
+    <div class="promo-card">
+      <img src="img/rosas azules.jpg" alt="Rosas Azules">
+      <div class="promo-info">
+        <h3>Ramo de Rosas Azules</h3>
+        <p>Antes: <span class="old-price">S/ 80.00</span></p>
+        <p>Ahora: <span class="new-price">S/ 60.00</span></p>
+        <button onclick="agregarAlCarrito('Ramos de Rosas Azules', 60)">Comprar</button>
+      </div>
+    </div>
+
+    <!-- Promo 2 -->
+    <div class="promo-card">
+      <img src="img/lirio.jpg" alt="lirio">
+      <div class="promo-info">
+        <h3>Ramo de Lirio</h3>
+        <p>Antes: <span class="old-price">S/ 70.00</span></p>
+        <p>Ahora: <span class="new-price">S/ 50.00</span></p>
+        <button onclick="agregarAlCarrito('Ramo de Lirio', 50)">Comprar</button>
+      </div>
+    </div>
+
+    <!-- Promo 3 -->
+    <div class="promo-card">
+      <img src="img/amarillas.jpg" alt="Flores Amarillas">
+      <div class="promo-info">
+        <h3>Flores Amarillas</h3>
+        <p>Antes: <span class="old-price">S/ 60.00</span></p>
+        <p>Ahora: <span class="new-price">S/ 45.00</span></p>
+       <button onclick="agregarAlCarrito('Flores Amarillas', 45)">Comprar</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!--  Carrito -->
+<section id="carrito" class="cart-container">
+  <h2>🛒 Carrito de Compras</h2>
+  <div id="lista-carrito"></div>
+  <div class="cart-summary">
+    <p>Total: <strong>S/ <span id="total">0</span></strong></p>
+    <button class="checkout-btn" onclick="pagar()">Pagar Ahora</button>
+  </div>
+</section>
+
+
+  <!-- 🔹 Contacto -->
+  <section id="contacto" class="contacto">
+    <h2>📞 Contáctanos</h2>
+    <p>Email: info@floreria.com</p>
+    <p>Teléfono: +51 900 000 000</p>
+  </section>
+
+  <!-- 🔹 Footer -->
+  <footer>
+    <p>© 2025 Florería Universitaria | Todos los derechos reservados</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+<!-- Modal de pago -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h3>Selecciona método de pago</h3>
+    <button onclick="confirmarPago('Tarjeta')">💳 Tarjeta</button>
+    <button onclick="confirmarPago('PayPal')">💻 PayPal</button>
+    <button onclick="confirmarPago('Efectivo')">💵 Efectivo</button>
+    <br><br>
+    <button onclick="cerrarModal()" style="background:#dc3545;">Cancelar</button>
+  </div>
+</div>
+</html>
